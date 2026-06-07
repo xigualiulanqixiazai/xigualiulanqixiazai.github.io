@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西瓜浏览器 - 清凉一夏·甜到心里</title>
+    <meta name="description" content="西瓜浏览器是一款清新爽快的浏览器，界面如西瓜般清甜可口，操作简单流畅，给您带来夏日般的清凉上网体验。">
+    <meta name="keywords" content="西瓜浏览器,清新浏览器,爽快浏览器,西瓜,清凉上网,休闲浏览器">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍉</text></svg>">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{--red:#FF4B5C;--pink:#FF6B8A;--green:#2E8B57;--light:#FFF0F2;--card:#fff;--text:#2D1810;--text2:#9E6B6B;--radius:20px}
+        html{scroll-behavior:smooth}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden;background:var(--light)}
+        a{text-decoration:none;color:inherit}
+        .container{max-width:1000px;margin:0 auto;padding:0 24px}
+
+        .hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(180deg,#FFF0F2 0%,#FFE8EC 30%,#FFF5E6 100%);position:relative;overflow:hidden}
+        .hero-dots{position:absolute;inset:0;z-index:0;opacity:.03}
+        .hero-dots::before{content:"";position:absolute;width:100%;height:100%;background-image:radial-gradient(var(--red) 1px,transparent 1px);background-size:30px 30px}
+        .hero .container{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:80px;padding-bottom:80px}
+        .hero-icon{font-size:72px;margin-bottom:16px;display:inline-block;animation:bounce 2s ease-in-out infinite}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        .hero h1{font-size:46px;font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:12px}
+        .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--red),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero .tagline{font-size:15px;color:var(--text2);margin-bottom:8px}
+        .hero p{font-size:16px;color:var(--text2);max-width:420px;margin-bottom:28px}
+        .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:600;transition:all .3s ease;cursor:pointer;border:none;font-family:inherit}
+        .btn-watermelon{background:linear-gradient(135deg,var(--red),var(--pink));color:#fff;box-shadow:0 4px 16px rgba(255,75,92,.2)}
+        .btn-watermelon:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,75,92,.3)}
+        .btn-watermelon svg{width:18px;height:18px}
+        .btn-outline-wm{background:var(--card);border:1.5px solid rgba(255,75,92,.12);color:var(--red)}
+        .btn-outline-wm:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.04)}
+
+        .hero-visual{display:flex;justify-content:center;align-items:center}
+        .wm-art{width:260px;height:260px;position:relative;display:flex;align-items:center;justify-content:center}
+        .wm-art .wm-circle{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#FF4B5C,#FF6B8A);position:relative;display:flex;align-items:center;justify-content:center}
+        .wm-art .wm-circle::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#FF6B8A,#FF8FA3);top:-20px;left:-20px;opacity:.3}
+        .wm-art .wm-circle .seed{position:absolute;width:4px;height:6px;background:#1A1A1A;border-radius:50%;opacity:.6}
+        .wm-art .wm-circle .s1{top:50px;left:55px;transform:rotate(-20deg)}
+        .wm-art .wm-circle .s2{top:80px;right:50px;transform:rotate(15deg)}
+        .wm-art .wm-circle .s3{bottom:55px;left:75px;transform:rotate(-5deg)}
+        .wm-art .wm-circle .s4{top:120px;left:45px;transform:rotate(30deg)}
+        .wm-art .wm-icon{font-size:48px;position:relative;z-index:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,.08))}
+
+        .features{padding:80px 0;background:var(--card)}
+        .section-header{text-align:center;margin-bottom:40px}
+        .section-header h2{font-size:28px;font-weight:800;margin-bottom:6px}
+        .section-header h2 em{font-style:normal;background:linear-gradient(135deg,var(--red),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .section-header p{font-size:15px;color:var(--text2);max-width:400px;margin:0 auto}
+
+        .wm-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:700px;margin:0 auto}
+        .wm-f{text-align:center;padding:32px 20px;background:var(--light);border-radius:var(--radius);transition:all .3s}
+        .wm-f:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(255,75,92,.06)}
+        .wm-f .icon{font-size:32px;margin-bottom:10px}
+        .wm-f h4{font-size:16px;font-weight:700;margin-bottom:4px}
+        .wm-f p{font-size:13px;color:var(--text2)}
+
+        .download-area{padding:80px 0;background:linear-gradient(135deg,var(--red),var(--green));text-align:center;position:relative;overflow:hidden}
+        .download-area::before{content:"";position:absolute;top:-20%;left:50%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.03),transparent);border-radius:50%}
+        .download-area .container{position:relative;z-index:1}
+        .download-area h2{font-size:28px;font-weight:800;color:#fff;margin-bottom:6px}
+        .download-area p{font-size:14px;color:rgba(255,255,255,.4);margin-bottom:28px}
+        .dl-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+        .dl-btns .btn{min-width:200px;justify-content:center;padding:16px 32px}
+        .btn-white-wm{background:#fff;color:var(--red)}
+        .btn-white-wm:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+        .btn-ghost-wm{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.08)}
+        .btn-ghost-wm:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-2px)}
+        .dl-sub{margin-top:12px;font-size:12px;color:rgba(255,255,255,.2)}
+
+        .footer{padding:36px 0;background:var(--card);border-top:1px solid #FFE8EC;text-align:center;font-size:13px;color:var(--text2)}
+        .footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:8px;flex-wrap:wrap;list-style:none}
+        .footer-links a:hover{color:var(--red)}
+
+        @media(max-width:1024px){.hero .container{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 28px}.hero-actions{justify-content:center}.hero-visual{order:-1}.wm-art .wm-circle{width:160px;height:160px}.wm-art .wm-circle::before{width:130px;height:130px}}
+        @media(max-width:768px){.hero h1{font-size:34px}.hero .container{padding-top:60px;padding-bottom:40px}.wm-feats{grid-template-columns:1fr;gap:16px}.features,.download-area{padding:60px 0}.section-header h2{font-size:24px}.dl-btns{flex-direction:column;align-items:center}}
+    </style>
+</head>
+<body>
+<div class="hero-dots"></div>
+<section class="hero" aria-label="西瓜浏览器">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-icon">🍉</span>
+            <div class="tagline">清凉一夏 · 甜到心里</div>
+            <h1><em>西瓜</em>浏览器<br>清爽不甜腻</h1>
+            <p>像西瓜一样清爽的浏览器，界面清新、操作简单、运行流畅。每一次打开，都像是咬了一口夏天的味道。</p>
+            <div class="hero-actions">
+                <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-watermelon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PC 版下载</a>
+                <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-outline-wm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>移动版下载</a>
+            </div>
+        </div>
+        <div class="hero-visual"><div class="wm-art"><div class="wm-circle"><span class="seed s1"></span><span class="seed s2"></span><span class="seed s3"></span><span class="seed s4"></span><div class="wm-icon">🍉</div></div></div></div>
+    </div>
+</section>
+<section class="features" aria-label="清新功能">
+    <div class="container">
+        <div class="section-header"><h2><em>西瓜</em>的清新三味</h2><p>清爽、清甜、清净</p></div>
+        <div class="wm-feats">
+            <div class="wm-f"><div class="icon">💨</div><h4>清爽启动</h4><p>开盖即食般的快速启动，不用等待</p></div>
+            <div class="wm-f"><div class="icon">🍬</div><h4>清甜界面</h4><p>精心调配的视觉色彩，看着就开心</p></div>
+            <div class="wm-f"><div class="icon">🧊</div><h4>清净浏览</h4><p>无广告打扰，纯净浏览体验</p></div>
+        </div>
+    </div>
+</section>
+<section class="download-area" id="download" aria-label="下载西瓜浏览器">
+    <div class="container">
+        <h2>下载西瓜浏览器</h2><p>咬一口夏天的味道</p>
+        <div class="dl-btns">
+            <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-white-wm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PC 版下载</a>
+            <a href="https://www.xiazai.889988.info/" rel="nofollow" class="btn btn-ghost-wm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>移动版下载</a>
+        </div>
+        <div class="dl-sub">支持 Windows / macOS / iOS / Android</div>
+    </div>
+</section>
+<footer class="footer"><div class="container"><ul class="footer-links"><li><a href="/">首页</a></li><li><a href="https://www.xiazai.889988.info/" rel="nofollow">下载中心</a></li><li><a href="/privacy">隐私政策</a></li><li><a href="/terms">用户协议</a></li><li><a href="/contact">联系我们</a></li></ul><p>&copy; 2026 西瓜浏览器. All rights reserved.</p></div></footer>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script><script>LA.init({id:"Ju40pEfBnabx2cSK",ck:"Ju40pEfBnabx2cSK"})</script>
+</body>
+</html>
